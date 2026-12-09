@@ -28,6 +28,15 @@ h2{font-size:clamp(30px,4.6vw,46px);line-height:1.08;font-weight:800;text-align:
 .center{text-align:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- Meta Pixel (bibliaaplo) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1710127516116386');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Guia da Equalização para Igrejas',content_type:'product',currency:'BRL',value:27.90});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1710127516116386&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -319,6 +328,11 @@ const CHECKOUT_BASICO = "https://pay.wiapy.com/DVTz8koc8M";
 const CHECKOUT_COMPLETO = "https://pay.wiapy.com/6b1864ccfb6a0fc44c52968f";
 document.getElementById("ck-basico").href = CHECKOUT_BASICO;
 document.getElementById("ck-completo").href = CHECKOUT_COMPLETO;
+// Pixel: InitiateCheckout nos botões de compra
+const ic = (name, value) => () => { try { fbq('track','InitiateCheckout',{content_name:name,currency:'BRL',value:value}); } catch(e){} };
+document.getElementById("ck-basico").addEventListener("click", ic("Plano básico", 17.90));
+document.getElementById("ck-completo").addEventListener("click", ic("Plano completo", 27.90));
+
 
 // vitrine "na prática"
 const pages = [["pg_faixas","Faixas de frequência"],["pg_ouca","Ouça o problema"],["pg_caixa","Caixa"],["pg_bumbobaixo","Bumbo e baixo"],["pg_baixo","Baixo"]];
